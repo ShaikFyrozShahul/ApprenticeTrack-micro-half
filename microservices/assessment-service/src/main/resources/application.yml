@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: assessment-service
+  # Full configuration (port, datasource, jwt, eureka, resilience4j) is served by
+  # the Config Server under config-repo/assessment-service.yml + application.yml.
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+
+# Local fallback so the service can still reach the registry if the Config
+# Server is briefly unavailable; served config overrides these.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+logging:
+  file:
+    name: spring.log

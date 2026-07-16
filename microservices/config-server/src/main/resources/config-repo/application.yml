@@ -1,0 +1,61 @@
+# ── Shared defaults applied to every microservice ────────────────────────────
+# Per-service files (auth-service.yml, training-service.yml, ...) override or
+# add to these values.
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,circuitbreakers,circuitbreakerevents
+  endpoint:
+    health:
+      show-details: always
+
+# Route OpenFeign through Spring Cloud CircuitBreaker so @FeignClient fallbacks fire.
+spring:
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+
+# Resilience4j defaults for all OpenFeign-backed clients.
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+  retry:
+    configs:
+      default:
+        max-attempts: 3
+        wait-duration: 500ms
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 4s
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+# CLAUDE.md logging rule: store logs in spring.log
+logging:
+  file:
+    name: spring.log
+  level:
+    com.cts: INFO

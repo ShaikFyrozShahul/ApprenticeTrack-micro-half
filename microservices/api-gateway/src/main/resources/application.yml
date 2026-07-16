@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: api-gateway
+  # Pull centralized config (port, jwt.secret, public-paths, eureka, resilience4j)
+  # from the Config Server. Eureka settings arrive via the shared application.yml.
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}
+
+# Local fallback so the gateway can still reach the registry if the Config
+# Server is briefly unavailable; the served config overrides these.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+logging:
+  file:
+    name: spring.log

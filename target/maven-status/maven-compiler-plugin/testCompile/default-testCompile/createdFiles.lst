@@ -1,0 +1,9 @@
+com\cts\springboot\service\RoleServiceImplTest.class
+com\cts\springboot\ApprenticeTrackApIsApplicationTests.class
+com\cts\springboot\service\TradeCourseServiceImplTest.class
+com\cts\springboot\service\StipendAuditTriggerTest.class
+com\cts\springboot\service\CompetencyUnitServiceImplTest.class
+com\cts\springboot\service\AssessorAssignmentTest.class
+com\cts\springboot\service\AuditServiceImplTest.class
+com\cts\springboot\service\PasswordResetServiceImplTest.class
+com\cts\springboot\service\ReassessmentServiceImplTest.class

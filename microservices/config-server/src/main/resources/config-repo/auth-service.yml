@@ -1,0 +1,40 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/apprentice_auth?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# JWT is issued by auth-service; all other services validate with the same secret.
+# Key names match the migrated JwtUtil / AuthServiceImpl (@Value lookups).
+jwt:
+  secret: ${JWT_SECRET:change-me-in-production-use-a-256-bit-base64-encoded-secret-key}
+  expiration-seconds: 3600
+  refresh-expiration-seconds: 604800
+
+# Password-reset flow (PasswordResetServiceImpl @Value lookups).
+password-reset:
+  token-expiry-minutes: 30
+  link-base-url: ${RESET_LINK_BASE_URL:http://localhost:8080/api/auth/reset-password}

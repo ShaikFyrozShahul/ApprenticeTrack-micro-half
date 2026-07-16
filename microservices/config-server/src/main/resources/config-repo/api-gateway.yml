@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+# Routing is defined programmatically in RouteConfig (Java DSL) for version
+# stability; this file carries only edge concerns served centrally.
+
+gateway:
+  security:
+    # Paths that bypass JWT validation (Ant patterns, comma-separated).
+    public-paths: >-
+      /api/auth/login,/api/auth/refresh,/api/auth/forgot-password,/api/auth/reset-password,
+      /v3/api-docs/**,/swagger-ui/**,/swagger-ui.html,/actuator/**
+
+# Shared HMAC secret used to validate tokens issued by auth-service.
+jwt:
+  secret: ${JWT_SECRET:change-me-in-production-use-a-256-bit-base64-encoded-secret-key}
